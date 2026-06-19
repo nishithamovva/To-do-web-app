@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="ph ph-check-circle"></i> TaskFlow</h2>
+            </div>
+            
+            <div class="sidebar-lists">
+                <h3>Lists</h3>
+                <ul id="lists-container">
+                    <!-- Lists will be populated here by JS -->
+                </ul>
+                <button id="add-list-btn" class="add-btn"><i class="ph ph-plus"></i> New List</button>
+                <div id="new-list-input-container" class="hidden">
+                    <input type="text" id="new-list-input" placeholder="List name...">
+                    <div class="new-list-actions">
+                        <button id="save-list-btn" class="icon-btn primary"><i class="ph ph-check"></i></button>
+                        <button id="cancel-list-btn" class="icon-btn"><i class="ph ph-x"></i></button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 id="current-list-title">My Tasks</h1>
+                <p id="current-list-date"></p>
+            </header>
+
+            <div class="tasks-container">
+                <div class="add-task-container">
+                    <input type="text" id="new-task-input" placeholder="What needs to be done?">
+                    <div class="task-input-extras">
+                        <input type="datetime-local" id="new-task-datetime" class="datetime-input">
+                        <button id="add-task-btn" class="primary-btn"><i class="ph ph-plus"></i> Add</button>
+                    </div>
+                </div>
+
+                <div class="task-list-wrapper">
+                    <h3>Incomplete Tasks</h3>
+                    <ul id="incomplete-tasks" class="task-list">
+                        <!-- Tasks will be injected here -->
+                    </ul>
+                </div>
+
+                <div class="task-list-wrapper mt-4">
+                    <h3>Completed</h3>
+                    <ul id="completed-tasks" class="task-list completed-list">
+                        <!-- Completed tasks will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <button id="close-modal-btn" class="icon-btn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-task-text">Task Name</label>
+                    <input type="text" id="edit-task-text">
+                </div>
+                <div class="form-group">
+                    <label for="edit-task-datetime">Due Date & Time</label>
+                    <input type="datetime-local" id="edit-task-datetime">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-edit-btn" class="primary-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
